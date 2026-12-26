@@ -254,7 +254,6 @@ def build_manifest(
             missing = manifest.loc[manifest["group_id"].isna(), "sample_id"].head(10).tolist()
             raise ValueError(f"Missing group_id values for samples: {missing}")
     else:
-        # Exact duplicates are kept together. For mutation/augmentation datasets, provide parent IDs explicitly.
         manifest["group_id"] = "seqsha:" + manifest["sequence_hash"]
 
     manifest = assign_grouped_splits(

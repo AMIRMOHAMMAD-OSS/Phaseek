@@ -82,7 +82,6 @@ def write_json(path: str | Path, payload: Any) -> None:
 
 
 def resolve_amp_dtype(device: torch.device, requested: str = "auto") -> tuple[bool, torch.dtype | None, bool]:
-    """Return (autocast_enabled, autocast_dtype, use_grad_scaler)."""
     if device.type != "cuda" or requested == "none":
         return False, None, False
 

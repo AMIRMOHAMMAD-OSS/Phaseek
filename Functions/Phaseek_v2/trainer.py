@@ -145,7 +145,6 @@ def gradient_flow_smoke_test(
         loss = loss + auxiliary["mixture_regularization"]
     scaler.scale(loss).backward()
     if scaler.is_enabled():
-        # No optimizer is needed: divide the observed gradients by the current scale for reporting.
         scale = float(scaler.get_scale())
     else:
         scale = 1.0
@@ -177,7 +176,6 @@ def gradient_flow_smoke_test(
             "At least one graph-mixture gradient is exactly zero on the real smoke-test batch. "
             "Inspect graph diversity and the attention bias path before training."
         )
-    # Preserve convenient legacy fields for the validated shared mixer.
     if "mixer.alpha" in mixer_parameters:
         report["mixer_alpha"] = mixer_parameters["mixer.alpha"]
     if "mixer.delta" in mixer_parameters:

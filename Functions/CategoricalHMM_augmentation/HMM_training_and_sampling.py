@@ -23,7 +23,7 @@ def folded_mask(scores, thr=0.5):
 def folded_segments(seq, mask, min_len=5):
     segs = []
     start = None
-    for i, m in enumerate(mask + [0]):  # sentinel
+    for i, m in enumerate(mask + [0]):
         if m == 1 and start is None:
             start = i
         elif (m == 0 or i == len(mask)) and start is not None:

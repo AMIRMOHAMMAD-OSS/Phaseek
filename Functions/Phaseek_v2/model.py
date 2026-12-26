@@ -115,7 +115,6 @@ class GraphBiasedSelfAttention(nn.Module):
 
     @staticmethod
     def _masked_zscore(bias: torch.Tensor, valid_tokens: torch.Tensor) -> torch.Tensor:
-        """Differentiable normalization over valid residue-residue cells."""
         original_dtype = bias.dtype
         work = bias.float()
         valid = valid_tokens[:, None, :, None] & valid_tokens[:, None, None, :]
@@ -308,7 +307,6 @@ class PhaseekV2Classifier(nn.Module):
         return name.startswith("mixer.") or name.endswith("attn.beta")
 
     def set_backbone_frozen(self, frozen: bool) -> None:
-        """Freeze sequence backbone while leaving graph path and classification head trainable."""
         for name, parameter in self.named_parameters():
             keep_trainable = (
                 self._is_graph_parameter(name)

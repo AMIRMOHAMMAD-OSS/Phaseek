@@ -81,7 +81,6 @@ class FastFEGSExtractor:
         sequence_codes: np.ndarray,
         motif_rank: np.ndarray,
     ) -> np.ndarray:
-        """Create curves only for the supplied motif-rank rows."""
         length = int(sequence_codes.shape[0])
         known = sequence_codes >= 0
         safe = np.where(known, sequence_codes, 0)
@@ -114,7 +113,6 @@ class FastFEGSExtractor:
         return np.cumsum(contributions, axis=1)
 
     def graphical_curves(self, sequence_codes: np.ndarray) -> np.ndarray:
-        """Classical FEGS path: curves for all motifs."""
         return self._graphical_curves_from_rank(sequence_codes, self.rank)
 
     def graphical_curves_selected(
@@ -262,7 +260,6 @@ class FastFEGSExtractor:
         return aac, dpc
 
     def extract_features(self, sequences: Iterable[str]) -> np.ndarray:
-        """Classical FEGS 158 eigenvalue + AAC + DPC feature vectors."""
         rows = []
         for sequence in sequences:
             codes = self.encode(sequence)
